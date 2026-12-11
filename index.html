@@ -1035,8 +1035,8 @@ function visible(){
     list=list.filter(s=>["addr","nickname","city","alias","submarket","zoning","muni","notes","next","power","status","flag","rentstruct"]
       .some(k=>String(s[k]||"").toLowerCase().includes(q)));
   }
-  // closest to a deal first: LOI -> Longlist -> Touring -> Eliminated
-  const ord={negotiating:0,leasereview:1,shortlist:1.5,surveyed:2,active:3,reviewing:4,eliminated:5};
+  // view priority (Deedee, 12/11/26): LOI -> Lease Review -> Touring -> Shortlist -> Longlist -> Reviewing -> Eliminated
+  const ord={negotiating:0,leasereview:0.5,active:1,shortlist:2,surveyed:3,reviewing:4,eliminated:5};
   const big=Number.MAX_SAFE_INTEGER;
   const cmp={
     cost:(a,b)=>(isNum(a.monthly)?a.monthly:big)-(isNum(b.monthly)?b.monthly:big),
@@ -1054,7 +1054,7 @@ function renderChips(){
   DATA.sites.forEach(s=>counts[s.stage]=(counts[s.stage]||0)+1);
   const c=$("#statchips"); c.innerHTML="";
   // filter labels follow the Ops Tracker vocabulary
-  [["all","All"],["negotiating","LOI"],["leasereview","Lease Review"],["shortlist","Shortlist"],["surveyed","Longlist"],["active","Touring"],["reviewing","Reviewing"],["eliminated","Eliminated"]]
+  [["all","All"],["negotiating","LOI"],["leasereview","Lease Review"],["active","Touring"],["shortlist","Shortlist"],["surveyed","Longlist"],["reviewing","Reviewing"],["eliminated","Eliminated"]]
   .forEach(([k,lbl])=>{
     const n=counts[k]||0;
     const b=el("button","chip"+(filterStage===k?" on":"")+(n?"":" zero"), esc(lbl)+'<span class="n">'+n+"</span>");
